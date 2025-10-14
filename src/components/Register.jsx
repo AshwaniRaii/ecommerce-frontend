@@ -1,9 +1,12 @@
 import { useState } from "react";
+import {useNavigate} from "react-router-dom";
+import Header from "./Header/Header";
 
 export default function Register() {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const navigate = useNavigate();
 
     const signUp = async () => {
         let data = { name, email, password };
@@ -20,6 +23,11 @@ export default function Register() {
             if (!response.ok) {
                 alert('Please check all the fields');
             }
+
+            const result = await response.json();
+            localStorage.setItem('user-info', JSON.stringify(result.data))
+            navigate('/add-product');
+
             
             setName('');
             setEmail('');
@@ -32,6 +40,7 @@ export default function Register() {
     }
     return (
         <>
+        <Header/>
             <div className="flex flex-col justify-center sm:h-screen p-4">
                 <div className="max-w-md w-full mx-auto border border-gray-300 rounded-2xl p-8">
                     <form>
